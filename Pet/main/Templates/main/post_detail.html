@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+ <a href="{% url 'post_list' %}">← Назад ко всем постам</a>
+    <h1>{{ post.title }}</h1>
+    <p><b>Рубрика:</b> {{ post.category.title }} | <b>Автор:</b> {{ post.author.username }}</p>
+    <div style="margin-top: 20px; padding: 10px; background: #f0f0f0;">
+        {{ post.content }}
+    </div>
+    <hr>
+    <h3>Комментарии ({{ comments.count }}):</h3>
+    {% for comment in comments %}
+        <div style="background: #f9f9f9; padding: 5px; margin-bottom: 5px; border-left: 3px solid blue;">
+            <b>{{ comment.author.username }}</b> написал:
+            {{ comment.text }}
+        </div>
+    {% empty %}
+        <p>Комментариев пока нет.</p>
+    {% endfor %}
+{% endblock %}

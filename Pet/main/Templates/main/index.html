@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Все посты</h1>
+    {% for post in posts %}
+        <div style="border: 1px solid #ccc; margin-bottom: 10px; padding: 10px;">
+            <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+            <p><b>Рубрика:</b> {{ post.category.title }} | <b>Автор:</b> {{ post.author.username }}</p>
+            <p>{{ post.content|truncatewords:20 }}</p>
+        </div>
+    {% empty %}
+        <p>Постов пока нет.</p>
+    {% endfor %}
+{% endblock %}
